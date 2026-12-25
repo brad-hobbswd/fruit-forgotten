@@ -221,3 +221,24 @@
 @media(max-width:760px){
   .site-header .brand{max-width:calc(100% - 66px);font-size:clamp(18px,5vw,23px)}
 }
+
+/* Tablet navigation breakpoint aligns with the base layout breakpoint */
+@media(min-width:761px) and (max-width:800px){
+  .site-header .nav-toggle{display:block;margin-left:auto}
+  .site-header .site-nav{
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    right:0;
+    width:100%;
+    padding:18px 25px 22px;
+    background:#14271f;
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+    border-top:1px solid rgba(196,164,106,.3);
+  }
+  .site-header .site-nav.open{display:flex}
+  .site-header .site-nav a{padding:13px 5px;border-bottom:1px solid rgba(244,239,228,.1)}
+}
