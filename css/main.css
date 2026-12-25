@@ -25,11 +25,11 @@ img { display: block; max-width: 100%; }
 .site-nav a:hover, .site-nav a.active { color: var(--gold-light); }
 .nav-toggle { display: none; border: 0; background: transparent; padding: 8px; }
 .nav-toggle span { width: 25px; height: 2px; background: var(--cream); display: block; margin: 5px; }
-.hero { min-height: 650px; height: min(76vw, 790px); max-height: 790px; position: relative; display: grid; place-items: center; overflow: hidden; background: var(--forest); color: white; text-align: center; }
-.hero-banner, .hero-shade { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero-banner { object-fit: cover; object-position: center; }
-.hero-shade { background: linear-gradient(90deg, rgba(13,24,17,.76), rgba(13,24,17,.48) 50%, rgba(13,24,17,.66)), linear-gradient(0deg, rgba(13,24,17,.45), transparent 60%); }
-.hero-copy { position: relative; z-index: 1; width: min(900px, 88%); padding: 80px 0; }
+/* The homepage artwork already contains the title, subtitle, and author.
+   Display the complete portrait image without a second text layer or dark overlay. */
+.hero { width: 100%; min-height: 0; height: auto; max-height: none; position: relative; display: flex; justify-content: center; align-items: center; overflow: hidden; background: #101b15; color: white; text-align: center; padding: 0; }
+.hero-banner { display: block; position: relative; inset: auto; width: auto; height: auto; max-width: 100%; max-height: calc(100vh - 76px); object-fit: contain; object-position: center; margin: 0 auto; }
+.hero-shade, .hero-copy { display: none; }
 .eyebrow { margin: 0 0 18px; color: var(--gold-light); text-transform: uppercase; letter-spacing: .2em; font-size: 11px; font-weight: 700; }
 .hero h1 { margin: 0 auto 18px; max-width: 900px; font: 600 clamp(54px, 8vw, 104px)/.91 var(--serif); letter-spacing: -.025em; text-shadow: 0 3px 22px rgba(0,0,0,.3); }
 .hero-subtitle { max-width: 690px; margin: 25px auto 20px; font: 500 clamp(18px, 2.2vw, 25px)/1.35 var(--serif); color: #f1eadb; }
@@ -104,8 +104,8 @@ img { display: block; max-width: 100%; }
   .nav-toggle { display: block; cursor: pointer; }
   .site-nav { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 18px 25px 24px; background: var(--forest); flex-direction: column; align-items: flex-start; gap: 18px; border-top: 1px solid rgba(255,255,255,.1); }
   .site-nav.open { display: flex; }
-  .hero { min-height: 590px; height: 78vh; }
-  .hero-banner { object-position: center; }
+  .hero { min-height: 0; height: auto; }
+  .hero-banner { max-height: none; width: 100%; height: auto; object-fit: contain; }
   .intro-section { grid-template-columns: 1fr; padding-top: 75px; padding-bottom: 75px; gap: 45px; }
   .intro-copy { text-align: center; }
   .cover-frame { width: min(290px, 75%); }
@@ -114,9 +114,8 @@ img { display: block; max-width: 100%; }
   .contents-cover { position: static; width: min(230px, 70%); margin: 0 auto 25px; }
 }
 @media (max-width: 520px) {
-  .hero { min-height: 570px; }
-  .hero h1 { font-size: clamp(48px, 14vw, 68px); }
-  .hero-subtitle { font-size: 20px; }
+  .hero { min-height: 0; height: auto; }
+  .hero-banner { width: 100%; max-height: none; }
   .statement-band { padding: 75px 8%; }
   .journey-section { padding-top: 75px; padding-bottom: 80px; }
   .journey-grid { grid-template-columns: 1fr; gap: 8px; }
