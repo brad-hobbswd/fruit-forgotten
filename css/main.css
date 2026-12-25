@@ -105,8 +105,8 @@ img { display: block; max-width: 100%; }
   .nav-toggle { display: block; cursor: pointer; }
   .site-nav { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 18px 25px 24px; background: var(--forest); flex-direction: column; align-items: flex-start; gap: 18px; border-top: 1px solid rgba(255,255,255,.1); }
   .site-nav.open { display: flex; }
-  .hero { min-height: 0; height: auto; }
-  .hero-banner { max-height: none; width: 100%; height: auto; object-fit: contain; }
+  .hero { position: relative; min-height: 0; height: auto; overflow: visible; }
+  .hero-banner { position: relative; inset: auto; display: block; width: 100%; height: auto; max-height: none; object-fit: contain; object-position: center; }
   .intro-section { grid-template-columns: 1fr; padding-top: 75px; padding-bottom: 75px; gap: 45px; }
   .intro-copy { text-align: center; }
   .cover-frame { width: min(290px, 75%); }
@@ -115,8 +115,8 @@ img { display: block; max-width: 100%; }
   .contents-cover { position: static; width: min(230px, 70%); margin: 0 auto 25px; }
 }
 @media (max-width: 520px) {
-  .hero { min-height: 0; height: auto; }
-  .hero-banner { width: 100%; max-height: none; }
+  .hero { position: relative; min-height: 0; height: auto; overflow: visible; }
+  .hero-banner { position: relative; inset: auto; display: block; width: 100%; height: auto; max-height: none; object-fit: contain; object-position: center; }
   .statement-band { padding: 75px 8%; }
   .journey-section { padding-top: 75px; padding-bottom: 80px; }
   .journey-grid { grid-template-columns: 1fr; gap: 8px; }
