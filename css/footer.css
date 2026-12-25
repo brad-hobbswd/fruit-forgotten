@@ -168,3 +168,49 @@
   .site-footer .footer-links a{font-size:10px;letter-spacing:.11em}
 }
 @media(prefers-reduced-motion:reduce){.site-footer .footer-links a{transition:none}}
+
+/* Keep chapter-to-chapter controls consistent with the primary navigation */
+.site-header{flex-direction:row}
+.reader-controls,.chapter-navigation{
+  display:flex;
+  justify-content:space-between;
+  align-items:stretch;
+  gap:14px;
+  width:100%;
+  margin:42px auto 0;
+  padding-top:22px;
+  border-top:1px solid rgba(196,164,106,.55);
+}
+.reader-controls a,.chapter-navigation .chapter-nav-link{
+  display:flex;
+  flex:1 1 0;
+  min-height:58px;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:14px 18px;
+  border:1px solid #b9a77f;
+  border-radius:3px;
+  background:transparent;
+  color:#203b2d;
+  font-family:'Source Sans 3',Arial,sans-serif;
+  font-size:14px;
+  font-weight:600;
+  line-height:1.35;
+  text-align:center;
+  text-decoration:none;
+  transition:background .2s ease,color .2s ease,border-color .2s ease;
+}
+.reader-controls a:hover,.reader-controls a:focus-visible,
+.chapter-navigation .chapter-nav-link:hover,.chapter-navigation .chapter-nav-link:focus-visible{
+  background:#203b2d;
+  border-color:#203b2d;
+  color:#f4efe4;
+}
+.chapter-navigation .chapter-nav-link span{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.78}
+.chapter-navigation .chapter-nav-link strong{display:block;font-size:14px;font-weight:600}
+@media(max-width:760px){
+  .site-header{flex-direction:row;align-items:center}
+  .reader-controls,.chapter-navigation{flex-direction:column;gap:11px}
+  .reader-controls a,.chapter-navigation .chapter-nav-link{width:100%;min-height:54px}
+}
