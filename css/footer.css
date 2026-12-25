@@ -20,7 +20,8 @@
   font-weight:600;
   letter-spacing:.07em;
   line-height:1.15;
-  white-space:nowrap;
+  white-space:normal;
+  max-width:min(390px,48vw);
   text-decoration:none;
 }
 .site-header .brand span{color:#c4a46a}
@@ -213,4 +214,10 @@
   .site-header{flex-direction:row;align-items:center}
   .reader-controls,.chapter-navigation{flex-direction:column;gap:11px}
   .reader-controls a,.chapter-navigation .chapter-nav-link{width:100%;min-height:54px}
+}
+
+/* Full book title remains legible at every viewport width */
+.site-header .brand{font-size:clamp(19px,2.2vw,27px);line-height:1.05}
+@media(max-width:760px){
+  .site-header .brand{max-width:calc(100% - 66px);font-size:clamp(18px,5vw,23px)}
 }
